@@ -1,4 +1,8 @@
 # 中国天气查询与多维对比分析仪 (China Weather Lab)
+<img width="1920" height="941" alt="image" src="https://github.com/user-attachments/assets/4dfcc665-834c-4b86-9422-1948bd4893d9" />
+<img width="1920" height="941" alt="image" src="https://github.com/user-attachments/assets/43f2cc72-434b-45e4-8229-3c40d77426ba" />
+<img width="1920" height="941" alt="image" src="https://github.com/user-attachments/assets/54c75c17-cc5f-4a1e-94fe-e22d809f5b18" />
+
 
 一款面向中国全境的**单文件离线可用天气与历史气候多维对比分析工具**，配套**本地 SQLite 历史数据库**与**零第三方依赖的 Python 增量更新脚本**。
 
