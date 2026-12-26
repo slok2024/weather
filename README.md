@@ -175,43 +175,6 @@ your-repo/
 └── .gitignore              # 可选：忽略 *.sqlite-wal / *.sqlite-shm / __pycache__
 ```
 
-建议附上一个 `.gitignore`：
-
-```gitignore
-__pycache__/
-*.pyc
-*.sqlite-wal
-*.sqlite-shm
-*.sqlite-journal
-# 数据库本体走 Releases，不进 git 仓库
-china_weather.sqlite
-```
-
-### 发布步骤
-
-1. 在 GitHub 网页上新建一个空仓库（例如 `china-weather-lab`）。
-2. 本地初始化并推送代码（在存放这三个文件的干净目录下执行）：
-   ```bash
-   git init
-   git add china-weather.html sync_weather_sqlite.py README.md .gitignore
-   git commit -m "Initial release: China weather comparison dashboard with local SQLite"
-   git branch -M main
-   git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-   git push -u origin main
-   ```
-3. 发布 `china_weather.sqlite` 到 Releases：
-   - **方式一（网页操作，最简单）**：进入仓库页面 → 右侧 **Releases** → **Draft a new release** → 填写 Tag（如 `v1.0.0`）和标题 → 把 `china_weather.sqlite` 拖进附件区上传 → 点击 **Publish release**。
-   - **方式二（如果本机已安装并登录 GitHub CLI `gh`）**：
-     ```bash
-     gh release create v1.0.0 china_weather.sqlite --title "v1.0.0 本地历史数据库与离线版" --notes "内含 1991-01-01 至今全国 498 个城市/景区逐日数据，下载后放到 china-weather.html 同目录即可使用。"
-     ```
-4. 在 README 的「快速上手」开头给读者补一句：
-   > 使用前请先从本项目的 [Releases](../../releases) 页面下载 `china_weather.sqlite`，放到 `china-weather.html` 同目录（或任意位置，在网页里手动选中即可）。
-
-> 为什么不建议用 Git LFS？
-> 238 MB 的单个二进制数据库放进 Git LFS，免费账户每月只有约 1 GB 下载流量，大约 4 人下载就会耗尽免费流量导致后续用户拉取失败。放在 Releases 附件下载不限这类流量配额，更适合分发离线数据集。
-
----
 
 ## 数据口径与来源说明
 
